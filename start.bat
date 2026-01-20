@@ -1,0 +1,6 @@
+@echo off
+echo Installing dependencies via pnpm...
+call pnpm install
+echo Starting StockPulse Terminal...
+start "" "http://localhost:5173"
+pnpm dev
