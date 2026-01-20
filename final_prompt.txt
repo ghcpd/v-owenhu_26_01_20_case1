@@ -1,0 +1,66 @@
+You are a senior frontend engineer. Please generate a complete UI Case sample according to the following requirements:
+
+1. Real-world Use Case
+StockPulse Terminal: A high-performance financial technology platform designed for retail traders and investors. The platform provides real-time market data visualization, stock analysis, seamless trade execution simulation, and portfolio tracking across global markets (NASDAQ, NYSE).
+
+2. Functional Requirements
+Implement the following 5 features:
+(1) Market Dashboard / Homepage (/) Display a dynamic market feed with tabs (All Markets, Watchlist, Top Gainers). Feed items should show stock tickers (e.g., AAPL, TSLA), real-time price, 24h percentage change (color-coded), a mini sparkline chart, and market cap. Support infinite scrolling for the stock list.
+(2) Stock Analysis Page (/stock/:symbol) Show stock header with ticker symbol, company name, sector tags, and action buttons (Buy, Sell, Add to Watchlist). Display a detailed analysis section including a mock Candlestick chart and a news feed sortable by "Latest" or "Impact". Content should support full rich text for analyst reports with a floating order-entry bar.
+(3) Search Page (/search?q=ticker) Provide filters (Sectors, Industry, Market Cap, Exchange) and sorting options (High to Low Price, Volatility). Highlight matched ticker symbols or company names in search results with instant suggestion dropdowns.
+(4) Portfolio / Profile Page (/portfolio/:username) Display profile header with total equity value, daily Profit & Loss (P&L), and account stats (Buying power, total trades, win rate). Include content tabs for Current Holdings, Trade History, Watchlists, and Performance Analytics.
+(5) Global Functionality Implement "Quick-Trade" logic with Buy/Sell buttons (mutually exclusive states, optimistic UI updates for portfolio balance). Include a floating order modal for setting limit/market prices with simple Markdown support for trade notes. Add a sticky top navbar with a live scrolling ticker tape and an expandable search bar on focus.
+
+3. Technical Requirements
+Programming language: TypeScript (React 18)
+Build Tool: Vite
+Styling: Tailwind CSS (Dark Mode default for a "Trading Terminal" aesthetic)
+Icons: Lucide React
+Component Library: shadcn/ui (recommended)
+Package Manager: pnpm
+State Management: Zustand (for real-time price state) or TanStack Query
+Routing: React Router (required)
+Backend: None (mock data only, simulate WebSocket updates with setInterval)
+Persistence: None
+TypeScript settings: strict: true, no implicit any, usage of any is not allowed
+UI Style: High information density, well-aligned, responsive, with clear visual hierarchy using financial-standard colors (Success-Green for gains, Destructive-Red for losses).
+
+4. Responsive Design Requirements
+Mobile (< 768px): Bottom navigation bar (Market, Trade, Search, Portfolio), sidebar hidden, simplified trading bar (Buy/Sell icons only), and vertical stock list view.
+Desktop (> 1024px): Fixed width container (~1200px), two-column layout (70% main chart/data / 30% order book and watchlists), floating "Back to Top" button.
+
+5. Mock Data Requirements
+Stocks: At least 15 tickers (Tech, Energy, Finance, Healthcare categories)
+Price History: Mock historical data points for chart rendering (at least 50 points per stock)
+Users: At least 5 profiles with different "Investor Status" (e.g., Day Trader, Long-term Investor)
+Trade History: Two-level nested structure (Order -> Fill details)
+Data Integrity: All data structures must be strongly typed (e.g., interface Stock, type TradeSide = 'BUY' | 'SELL').
+
+6. Startup Script
+Generate a start.bat file:
+
+@echo off
+echo Installing dependencies via pnpm...
+call pnpm install
+echo Starting StockPulse Terminal...
+start "" "http://localhost:5173"
+pnpm dev
+
+7. Documentation
+Generate a README.md file containing:
+Project Overview: Focus on the real-time financial dashboard experience.
+Feature Implementation: Explanation of the "Optimistic Order Update" and the "Mock Ticker Tape" logic.
+Instructions: How to use start.bat and requirements (Node.js 18+).
+Technical Stack: Breakdown of the state management for price fluctuations.
+
+8. Additional Requirements
+Code should be clean, with intuitive naming (e.g., useStockTicker, OrderModal, PriceIndicator).
+Do NOT assume or add features like real bank integration.
+Use a clear project structure separating features/, components/, and hooks/.
+
+9. Success Criteria
+Feed Switching: Tabs correctly filter stocks by "Top Gainers" or "Watchlist".
+Chart Interaction: Stock analysis page renders mock charts and detailed stats smoothly.
+Trade Execution: Portfolio balance updates instantly upon clicking "Buy" (Optimistic UI).
+Layout Adaptability: Desktop terminal layout vs. Mobile "On-the-go" trading view.
+Instant Search: Search results update as the user types symbols.
