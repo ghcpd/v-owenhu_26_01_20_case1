@@ -1,0 +1,186 @@
+User: You are a senior frontend engineer. Please generate a complete UI Case sample according to the following requirements:
+
+1. Real-world Use Case
+StockPulse Terminal: A high-performance financial technology platform designed for retail traders and investors. The platform provides real-time market data visualization, stock analysis, seamless trade execution simulation, and portfolio tracking across global markets (NASDAQ, NYSE).
+
+2. Functional Requirements
+Implement the following 5 features:
+(1) Market Dashboard / Homepage (/) Display a dynamic market feed with tabs (All Markets, Watchlist, Top Gainers). Feed items should show stock tickers (e.g., AAPL, TSLA), real-time price, 24h percentage change (color-coded), a mini sparkline chart, and market cap. Support infinite scrolling for the stock list.
+(2) Stock Analysis Page (/stock/:symbol) Show stock header with ticker symbol, company name, sector tags, and action buttons (Buy, Sell, Add to Watchlist). Display a detailed analysis section including a mock Candlestick chart and a news feed sortable by "Latest" or "Impact". Content should support full rich text for analyst reports with a floating order-entry bar.
+(3) Search Page (/search?q=ticker) Provide filters (Sectors, Industry, Market Cap, Exchange) and sorting options (High to Low Price, Volatility). Highlight matched ticker symbols or company names in search results with instant suggestion dropdowns.
+(4) Portfolio / Profile Page (/portfolio/:username) Display profile header with total equity value, daily Profit & Loss (P&L), and account stats (Buying power, total trades, win rate). Include content tabs for Current Holdings, Trade History, Watchlists, and Performance Analytics.
+(5) Global Functionality Implement "Quick-Trade" logic with Buy/Sell buttons (mutually exclusive states, optimistic UI updates for portfolio balance). Include a floating order modal for setting limit/market prices with simple Markdown support for trade notes. Add a sticky top navbar with a live scrolling ticker tape and an expandable search bar on focus.
+
+3. Technical Requirements
+Programming language: TypeScript (React 18)
+Build Tool: Vite
+Styling: Tailwind CSS (Dark Mode default for a "Trading Terminal" aesthetic)
+Icons: Lucide React
+Component Library: shadcn/ui (recommended)
+Package Manager: pnpm
+State Management: Zustand (for real-time price state) or TanStack Query
+Routing: React Router (required)
+Backend: None (mock data only, simulate WebSocket updates with setInterval)
+Persistence: None
+TypeScript settings: strict: true, no implicit any, usage of any is not allowed
+UI Style: High information density, well-aligned, responsive, with clear visual hierarchy using financial-standard colors (Success-Green for gains, Destructive-Red for losses).
+
+4. Responsive Design Requirements
+Mobile (< 768px): Bottom navigation bar (Market, Trade, Search, Portfolio), sidebar hidden, simplified trading bar (Buy/Sell icons only), and vertical stock list view.
+Desktop (> 1024px): Fixed width container (~1200px), two-column layout (70% main chart/data / 30% order book and watchlists), floating "Back to Top" button.
+
+5. Mock Data Requirements
+Stocks: At least 15 tickers (Tech, Energy, Finance, Healthcare categories)
+Price History: Mock historical data points for chart rendering (at least 50 points per stock)
+Users: At least 5 profiles with different "Investor Status" (e.g., Day Trader, Long-term Investor)
+Trade History: Two-level nested structure (Order -> Fill details)
+Data Integrity: All data structures must be strongly typed (e.g., interface Stock, type TradeSide = 'BUY' | 'SELL').
+
+6. Startup Script
+Generate a start.bat file:
+
+@echo off
+echo Installing dependencies via pnpm...
+call pnpm install
+echo Starting StockPulse Terminal...
+start "" "http://localhost:5173"
+pnpm dev
+
+7. Documentation
+Generate a README.md file containing:
+Project Overview: Focus on the real-time financial dashboard experience.
+Feature Implementation: Explanation of the "Optimistic Order Update" and the "Mock Ticker Tape" logic.
+Instructions: How to use start.bat and requirements (Node.js 18+).
+Technical Stack: Breakdown of the state management for price fluctuations.
+
+8. Additional Requirements
+Code should be clean, with intuitive naming (e.g., useStockTicker, OrderModal, PriceIndicator).
+Do NOT assume or add features like real bank integration.
+Use a clear project structure separating features/, components/, and hooks/.
+
+9. Success Criteria
+Feed Switching: Tabs correctly filter stocks by "Top Gainers" or "Watchlist".
+Chart Interaction: Stock analysis page renders mock charts and detailed stats smoothly.
+Trade Execution: Portfolio balance updates instantly upon clicking "Buy" (Optimistic UI).
+Layout Adaptability: Desktop terminal layout vs. Mobile "On-the-go" trading view.
+Instant Search: Search results update as the user types symbols.
+
+GitHub Copilot: Using "Create New Workspace"
+
+Created 4 todos
+
+Read [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/package.json)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/tsconfig.json)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/tsconfig.node.json)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/vite.config.ts)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/postcss.config.js)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/tailwind.config.js)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/index.html)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/index.css)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/main.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/data/types.ts)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/data/stocks.ts)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/data/users.ts)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/store/useMarketStore.ts)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/store/usePortfolioStore.ts)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/hooks/useLivePrices.ts)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/hooks/useDebounce.ts)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/components/PriceIndicator.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/utils/cn.ts)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/components/Sparkline.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/components/CandlestickChart.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/components/TickerTape.tsx)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/components/Navbar.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/components/BottomNav.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/components/OrderModal.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/components/QuickTradeBar.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/components/StockCard.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/features/market/MarketDashboard.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/features/stock/StockPage.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/features/search/SearchPage.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/features/portfolio/PortfolioPage.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/src/App.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/start.bat)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_20/GPT-5.1-Codex-Max/v-owenhu_26_01_20_case1/README.md)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Completed: *Scaffold Vite React TS app* (1/4)
+
+- Built a Vite + React 18 + TypeScript (strict) scaffold with Tailwind dark theme, lucide-react, React Router, Zustand, TanStack Query, and shadcn-inspired primitives; see package setup in package.json, Tailwind config in tailwind.config.js, and TS config in tsconfig.json.
+- Implemented global UI shell with sticky navbar, live ticker tape, expandable search, desktop back-to-top, and mobile bottom nav; routing lives in App.tsx, navbar and ticker in Navbar.tsx and TickerTape.tsx.
+- Market dashboard with tabs (All, Watchlist, Top Gainers) and infinite scroll is in MarketDashboard.tsx; cards show price, sparkline, market cap, and watch toggle.
+- Stock analysis page with candlestick mock, action buttons triggering the floating quick-trade modal, sortable news feed, and analytics is in StockPage.tsx; candlesticks/sparklines in CandlestickChart.tsx and Sparkline.tsx; quick trade + Markdown notes in QuickTradeBar.tsx and OrderModal.tsx.
+- Search page with instant suggestions, sector/exchange filters, and price/volatility sorting is in SearchPage.tsx.
+- Portfolio/profile tabs (holdings, nested trade history, watchlists, analytics) are in PortfolioPage.tsx.
+- Strongly typed mock data: stocks (15 tickers, 60-point histories, news) in stocks.ts; user profiles/trades in users.ts; shared types in types.ts.
+- Live price simulation + ticker tape powered by Zustand in useMarketStore.ts; optimistic portfolio updates and watchlist sync in usePortfolioStore.ts; live price starter hook in useLivePrices.ts.
+- Startup helper and docs added: start.bat for pnpm install + dev launch; overview and technical notes in README.md.
+
+Next steps: run `pnpm install` then `pnpm dev` (or double-click start.bat) and open http://localhost:5173.
+
+Made changes.
